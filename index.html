@@ -4054,7 +4054,7 @@ async function bridgeCall(path, method = "GET", body = null) {
 function starterCodeFor(filename) {
   const ext = (filename.split(".").pop() || "").toLowerCase();
   if (ext === "py") return `# Created by NovaGPT Codex\nprint("Hello from NovaGPT!")\n`;
-  if (ext === "html") return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${filename}</title></head>\n<body style="font-family:system-ui;padding:24px;background:#0e1020;color:#eef0ff;">\n  <h1>Hello from NovaGPT Codex!</h1>\n</body>\n</html>\n`;
+  if (ext === "html") return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${filename}</title><\/head>\n<body style="font-family:system-ui;padding:24px;background:#0e1020;color:#eef0ff;">\n  <h1>Hello from NovaGPT Codex!</h1>\n<\/body>\n</html>\n`;
   if (ext === "js") return `// Created by NovaGPT Codex\nconsole.log("Hello from NovaGPT!");\n`;
   if (ext === "css") return `/* Created by NovaGPT Codex */\nbody { margin: 0; font-family: system-ui, sans-serif; }\n`;
   return `Created by NovaGPT Codex\n`;
