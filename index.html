@@ -794,7 +794,7 @@ header p {
 .gauge-box small { font-size: .68rem; color: var(--dim); }
 .gauge-track { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
 .gauge-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
-.codex-input {
+.novadesk-input {
   width: 100%; padding: 8px 10px; border-radius: 10px;
   border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text); font-size: .82rem;
 }
@@ -897,7 +897,7 @@ button, a { touch-action: manipulation; }
     <div class="sidebar-section">
       <div class="section-label">Power Tools &amp; Graphics</div>
       <div class="tool-list">
-        <button class="tool-btn" data-prompt="codex"><span class="ti">⚡</span>Codex Desktop<span class="tag" id="codexTag">PC</span></button>
+        <button class="tool-btn" data-prompt="novadesk"><span class="ti">⚡</span>NovaDesk<span class="tag" id="novadeskTag">PC</span></button>
         <button class="tool-btn" data-prompt="search quantum computing"><span class="ti">🔎</span>Deep Search<span class="tag">LIVE</span></button>
         <button class="tool-btn" data-prompt="weather in Delhi"><span class="ti">🌤️</span>Live Weather<span class="tag">7-DAY</span></button>
         <button class="tool-btn" data-prompt="plot sin(x), cos(x) * 0.7"><span class="ti">📈</span>Graph Plotter<span class="tag">CANVAS</span></button>
@@ -3681,29 +3681,29 @@ function respond(rawInput) {
     }
   }
 
-  // 8b. Codex Desktop Bridge (Local Windows EXE App Launcher, PC Info & Workspace Files)
-  if (/^(codex|apps|list apps|installed apps|my apps|open apps|launcher|desktop apps)$/.test(low)) {
-    return execCodexPanel("");
+  // 8b. NovaDesk Desktop Bridge (Local Windows EXE App Launcher, PC Info & Workspace Files)
+  if (/^(novadesk|nova desk|codex|apps|list apps|installed apps|my apps|open apps|launcher|desktop apps)$/.test(low)) {
+    return execNovaDeskPanel("");
   }
-  if ((m = clean.match(/^(?:codex|apps|find app)\s+(.+)/i))) {
+  if ((m = clean.match(/^(?:novadesk|nova desk|codex|apps|find app)\s+(.+)/i))) {
     const rest = m[1].trim();
     const cm = rest.match(/^(?:create|make|new)(?:\s+file)?\s+([a-zA-Z0-9._-]+)(?:\s+([\s\S]+))?$/i);
-    if (cm) return execCodexCreateFile(cm[1], cm[2] || "");
+    if (cm) return execNovaDeskCreateFile(cm[1], cm[2] || "");
     if (/^(?:system|pc|specs?|stats?|status|info|battery|ram)$/i.test(rest)) return execSystemInfo();
     if (/^(?:files?|workspace)$/i.test(rest)) return execListFiles();
-    return execCodexPanel(rest);
+    return execNovaDeskPanel(rest);
   }
   if (/^(system info|pc info|pc status|pc specs?|my pc|computer info|battery|ram usage|running apps|open processes)$/.test(low)) {
     return execSystemInfo();
   }
-  if (/^(list files|my files|workspace files|codex files)$/.test(low)) {
+  if (/^(list files|my files|workspace files|novadesk files|codex files)$/.test(low)) {
     return execListFiles();
   }
   if ((m = clean.match(/^(?:open|show)\s+folder\s+(documents|downloads|desktop|pictures|music|videos|home|workspace)$/i))) {
     return execOpenFolder(m[1].toLowerCase());
   }
   if ((m = clean.match(/^(?:create|new|make)\s+file\s+([a-zA-Z0-9._-]+)(?:\s+([\s\S]+))?$/i))) {
-    return execCodexCreateFile(m[1], m[2] || "");
+    return execNovaDeskCreateFile(m[1], m[2] || "");
   }
 
   // 9. Explicit Launches: Desktop Apps First (inside NovaGPT.exe), Browser Sites Second
@@ -4032,7 +4032,7 @@ async function execCurrency(amount, from, to) {
 }
 
 /* =====================================================================
- * 8b. CODEX DESKTOP BRIDGE (ACTIVE INSIDE NovaGPT.exe, SAFE FALLBACK ON WEB)
+ * 8b. NOVADESK DESKTOP BRIDGE (ACTIVE INSIDE NovaGPT.exe, SAFE FALLBACK ON WEB)
  * ===================================================================== */
 function getBridge() { return window.__NOVAGPT_BRIDGE__ || null; }
 function isDesktopBridge() { const b = getBridge(); return Boolean(b && b.token); }
@@ -4053,15 +4053,15 @@ async function bridgeCall(path, method = "GET", body = null) {
 
 function starterCodeFor(filename) {
   const ext = (filename.split(".").pop() || "").toLowerCase();
-  if (ext === "py") return `# Created by NovaGPT Codex\nprint("Hello from NovaGPT!")\n`;
-  if (ext === "html") return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${filename}</title><\/head>\n<body style="font-family:system-ui;padding:24px;background:#0e1020;color:#eef0ff;">\n  <h1>Hello from NovaGPT Codex!</h1>\n<\/body>\n</html>\n`;
-  if (ext === "js") return `// Created by NovaGPT Codex\nconsole.log("Hello from NovaGPT!");\n`;
-  if (ext === "css") return `/* Created by NovaGPT Codex */\nbody { margin: 0; font-family: system-ui, sans-serif; }\n`;
-  return `Created by NovaGPT Codex\n`;
+  if (ext === "py") return `# Created by NovaDesk\nprint("Hello from NovaGPT!")\n`;
+  if (ext === "html") return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${filename}</title><\/head>\n<body style="font-family:system-ui;padding:24px;background:#0e1020;color:#eef0ff;">\n  <h1>Hello from NovaDesk!</h1>\n<\/body>\n</html>\n`;
+  if (ext === "js") return `// Created by NovaDesk\nconsole.log("Hello from NovaGPT!");\n`;
+  if (ext === "css") return `/* Created by NovaDesk */\nbody { margin: 0; font-family: system-ui, sans-serif; }\n`;
+  return `Created by NovaDesk\n`;
 }
 
-function buildCodexPanelCard(apps, sys, initialQuery = "") {
-  const searchInp = el("input", { class: "codex-input", type: "text", value: initialQuery, placeholder: "Filter installed apps (e.g. notepad, chrome, calc, epic)…" });
+function buildNovaDeskPanelCard(apps, sys, initialQuery = "") {
+  const searchInp = el("input", { class: "novadesk-input", type: "text", value: initialQuery, placeholder: "Filter installed apps (e.g. notepad, chrome, calc, epic)…" });
   const grid = el("div", { class: "app-grid" });
   const countLbl = el("span", { class: "card-sub" });
   const statusMsg = el("div", { class: "card-sub", style: { minHeight: "16px", color: "var(--accent-2)" } });
@@ -4095,11 +4095,11 @@ function buildCodexPanelCard(apps, sys, initialQuery = "") {
   searchInp.addEventListener("input", () => renderApps(searchInp.value));
   renderApps(initialQuery);
 
-  const fName = el("input", { class: "codex-input", type: "text", placeholder: "New file in Workspace (e.g. app.py, page.html)", style: { flex: "1" } });
+  const fName = el("input", { class: "novadesk-input", type: "text", placeholder: "New file in Workspace (e.g. app.py, page.html)", style: { flex: "1" } });
   const createBtn = el("button", { class: "action-btn alt", type: "button", text: "Create & Open", onclick: async () => {
     const nm = fName.value.trim(); if (!nm) return;
     try {
-      const r = await bridgeCall("/api/codex/create-file", "POST", { name: nm, content: starterCodeFor(nm), open: true });
+      const r = await bridgeCall("/api/novadesk/create-file", "POST", { name: nm, content: starterCodeFor(nm), open: true });
       statusMsg.textContent = `Created & opened ${r.path} ✓`;
       fName.value = "";
     } catch (e) { statusMsg.textContent = `Error: ${e.message}`; }
@@ -4107,7 +4107,7 @@ function buildCodexPanelCard(apps, sys, initialQuery = "") {
 
   return el("div", { class: "card" }, [
     el("div", { class: "card-head" }, [
-      el("div", { class: "card-title", text: "⚡ Codex Desktop Launcher" }),
+      el("div", { class: "card-title", text: "⚡ NovaDesk App Launcher" }),
       el("div", { style: { display: "flex", gap: "6px", alignItems: "center" } }, [
         countLbl,
         el("button", { class: "tab-btn", type: "button", text: "↻ Refresh", onclick: async () => {
@@ -4136,10 +4136,10 @@ function buildCodexPanelCard(apps, sys, initialQuery = "") {
   ]);
 }
 
-async function execCodexPanel(filter = "") {
+async function execNovaDeskPanel(filter = "") {
   if (!isDesktopBridge()) {
     return {
-      text: `**Codex Desktop Mode** runs inside **\`NovaGPT.exe\`** on Windows!\nIt scans your Start Menu, opens real PC apps (\`open notepad\`, \`open chrome\`, \`open calculator\`, \`open epic games\`), inspects CPU/RAM/battery, and creates starter code files safely in \`Documents\\NovaGPT-Workspace\`.\n\nRight now you're in browser mode, so web launches like \`open youtube\` or \`open github\` still work immediately!`,
+      text: `**NovaDesk** runs inside **\`NovaGPT.exe\`** on Windows!\nIt scans your Start Menu, opens real PC apps (\`open notepad\`, \`open chrome\`, \`open calculator\`, \`open epic games\`), inspects CPU/RAM/battery, and creates starter code files safely in \`Documents\\NovaGPT-Workspace\`.\n\nRight now you're in browser mode, so web launches like \`open youtube\` or \`open github\` still work immediately!`,
       actions: [["↗ View Repo & EXE Source", () => window.open("https://github.com/yeahitisrudra/novagpt", "_blank", "noopener"), false]],
       followups: ["open youtube", "python hello", "js fetch"],
     };
@@ -4149,8 +4149,8 @@ async function execCodexPanel(filter = "") {
   const apps = appsRes.status === "fulfilled" ? (appsRes.value.apps || []) : [];
   const sys = sysRes.status === "fulfilled" ? sysRes.value : null;
   return {
-    text: `**Codex Desktop Ready!** Click any of your **${apps.length}** installed apps to launch it, open folders, or create code files — or just type \`open <app name>\`:`,
-    card: buildCodexPanelCard(apps, sys, filter),
+    text: `**NovaDesk Ready!** Click any of your **${apps.length}** installed apps to launch it, open folders, or create code files — or just type \`open <app name>\`:`,
+    card: buildNovaDeskPanelCard(apps, sys, filter),
     followups: ["system info", "open notepad", "open calculator", "list files"],
   };
 }
@@ -4162,7 +4162,7 @@ async function execLaunchApp(rawTarget, key, addr) {
     return {
       text: `Launched **${r.launched}** on your PC!`,
       actions: [
-        ["⚡ Open Codex Apps", () => handleInput("codex"), true],
+        ["⚡ Open NovaDesk Apps", () => handleInput("novadesk"), true],
         [`Launch Again`, () => handleInput(`open ${r.launched}`), true],
       ],
     };
@@ -4172,7 +4172,7 @@ async function execLaunchApp(rawTarget, key, addr) {
     return {
       text: `I couldn't find an installed PC app named **"${rawTarget}"**.`,
       actions: [
-        ["⚡ Browse Installed Apps", () => handleInput("codex"), false],
+        ["⚡ Browse Installed Apps", () => handleInput("novadesk"), false],
         ["↗ Search Google Instead", () => window.open(`https://www.google.com/search?q=${encodeURIComponent(rawTarget)}`, "_blank", "noopener"), true],
       ],
     };
@@ -4215,7 +4215,7 @@ async function execSystemInfo() {
       ),
     ]) : null,
   ]);
-  return { text: "Here are your live PC diagnostics:", card, followups: ["codex", "open task manager"] };
+  return { text: "Here are your live PC diagnostics:", card, followups: ["novadesk", "open task manager"] };
 }
 
 async function execOpenFolder(folder) {
@@ -4229,16 +4229,16 @@ async function execListFiles() {
   const r = await bridgeCall("/api/files");
   const lines = (r.files || []).slice(0, 24).map(f => `• ${f.isDir ? "📁" : "📄"} \`${f.name}\``);
   return {
-    text: lines.length ? `Files inside **\`${r.root}\`**:\n${lines.join("\n")}` : `Your workspace \`${r.root}\` is empty — try \`codex create hello.py\`.`,
+    text: lines.length ? `Files inside **\`${r.root}\`**:\n${lines.join("\n")}` : `Your workspace \`${r.root}\` is empty — try \`novadesk create hello.py\`.`,
     actions: [["📁 Open Folder", () => execOpenFolder("workspace"), true]],
   };
 }
 
-async function execCodexCreateFile(name, content) {
+async function execNovaDeskCreateFile(name, content) {
   if (!isDesktopBridge()) {
     return { text: "Creating files on your PC works inside **`NovaGPT.exe`**. Here's your starter code right here:", card: buildCodeCard(name.split(".").pop() || "txt", content || starterCodeFor(name)) };
   }
-  const r = await bridgeCall("/api/codex/create-file", "POST", { name, content: content || starterCodeFor(name), open: true });
+  const r = await bridgeCall("/api/novadesk/create-file", "POST", { name, content: content || starterCodeFor(name), open: true });
   return {
     text: `Created & opened **\`${r.path}\`** in your default editor!`,
     actions: [["📁 Open Workspace", () => execOpenFolder("workspace"), true]],
@@ -4353,7 +4353,7 @@ function renderChips(list) {
 
 function defaultChips() {
   return isDesktopBridge()
-    ? ["codex", "open notepad", "open calculator", "system info", "search space news", "plot sin(x)", "draw aurora", "trivia"]
+    ? ["novadesk", "open notepad", "open calculator", "system info", "search space news", "plot sin(x)", "draw aurora", "trivia"]
     : ["How are you?", "search space news", "plot sin(x)", "draw aurora", "weather in Delhi", "trivia", "breathing exercise", "help"];
 }
 
@@ -4429,7 +4429,7 @@ async function tryOptionalAiChat(userText) {
 }
 
 function idleStatusText() {
-  if (isDesktopBridge()) return `Desktop Codex Ready · ${MODES[state.mode].label} mode · 0 API keys`;
+  if (isDesktopBridge()) return `NovaDesk Ready · ${MODES[state.mode].label} mode · 0 API keys`;
   const engineLbl = (state.aiKey && state.aiProvider !== "none") ? `${state.aiProvider} + Local Fallback` : "0 API keys · Never Ends";
   return `Ready · ${MODES[state.mode].label} mode · ${engineLbl}`;
 }
@@ -4455,7 +4455,7 @@ async function handleInput(raw) {
     // If optional free BYOK AI key is set and this is plain local chat, try it first with instant fallback
     const localResult = await resultPromiseOrVal;
     const isPlainChat = !isAsync && !localResult.card && !localResult.actions && !ctx.activeGame &&
-      !/^(help|menu|commands|forget |remember |todo |timer |plot |bar |pie |draw |open |launch |start |run |google |youtube |play |maps |weather |search |trivia|riddle|scramble|rps|guess|story|write |brainstorm |codex|apps|list apps|installed apps|my apps|system info|pc |battery|ram|list files|my files|workspace|create file|new file|make file)/i.test(text);
+      !/^(help|menu|commands|forget |remember |todo |timer |plot |bar |pie |draw |open |launch |start |run |google |youtube |play |maps |weather |search |trivia|riddle|scramble|rps|guess|story|write |brainstorm |novadesk|nova desk|codex|apps|list apps|installed apps|my apps|system info|pc |battery|ram|list files|my files|workspace|create file|new file|make file)/i.test(text);
     if (isPlainChat && state.aiKey && state.aiProvider !== "none") {
       setOrbState("searching", `Thinking via ${state.aiProvider} (local fallback ready)…`);
       const byok = await tryOptionalAiChat(text);
@@ -4737,10 +4737,10 @@ setMode(state.mode);
 syncVoiceBtn();
 $("fxBtn").classList.toggle("active", state.fx);
 if (isDesktopBridge()) {
-  $("codexTag").textContent = "LIVE";
-  setOrbState("idle", `Desktop Codex Ready · ${MODES[state.mode].label} mode · 0 API keys`);
+  $("novadeskTag").textContent = "LIVE";
+  setOrbState("idle", `NovaDesk Ready · ${MODES[state.mode].label} mode · 0 API keys`);
 } else {
-  $("codexTag").textContent = "EXE";
+  $("novadeskTag").textContent = "EXE";
 }
 updateStatsUI();
 restartBg();
