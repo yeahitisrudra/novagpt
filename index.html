@@ -700,18 +700,27 @@ header p {
 
 /* ==================== MODALS & LIGHTBOX ==================== */
 .modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 60;
-  background: rgba(4, 6, 14, 0.78); backdrop-filter: blur(8px);
-  align-items: center; justify-content: center; padding: 16px;
+  display: none; position: fixed; inset: 0; z-index: 120;
+  background: rgba(4, 6, 14, 0.80); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 14px;
+  overscroll-behavior: contain;
 }
 .modal-overlay.open { display: flex; }
 .modal {
-  width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
+  width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   background: var(--surface-solid); border: 1px solid var(--border-strong);
-  border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+  border-radius: 20px; padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px;
   box-shadow: var(--shadow); animation: msgIn .2s ease-out;
 }
-.modal h3 { font-size: 1.05rem; font-weight: 780; display: flex; align-items: center; justify-content: space-between; }
+.modal h3 {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--surface-solid);
+  padding: 16px 0 10px; margin: 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.05rem; font-weight: 780; display: flex; align-items: center; justify-content: space-between;
+}
 .field { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; }
 .field label { color: var(--muted); font-weight: 600; }
 .field input, .field select {
@@ -767,6 +776,28 @@ header p {
 .wh-tile span { font-size: .71rem; color: var(--dim); }
 
 /* ==================== RESPONSIVE ==================== */
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 7px; max-height: 250px; overflow-y: auto; padding-right: 2px; }
+.app-tile {
+  display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+  border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: .78rem; font-weight: 600; color: var(--text); text-align: left;
+  overflow: hidden;
+}
+.app-tile:hover { border-color: var(--accent-2); color: var(--accent-2); transform: translateY(-1px); }
+.app-tile span.app-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sys-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+.gauge-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.gauge-box b { font-size: .9rem; color: var(--accent-2); }
+.gauge-box small { font-size: .68rem; color: var(--dim); }
+.gauge-track { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.codex-input {
+  width: 100%; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text); font-size: .82rem;
+}
 .site-footer {
   padding: 5px 14px calc(7px + env(safe-area-inset-bottom, 0px));
   text-align: center; font-size: .69rem; color: var(--dim);
@@ -783,10 +814,14 @@ button, a { touch-action: manipulation; }
   .chat-shell { border-radius: 0; border: 0; }
   .sidebar {
     position: fixed; left: 0; top: 0; bottom: 0; z-index: 30;
+    height: 100vh; height: 100dvh; max-height: 100dvh;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     padding-top: calc(14px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     border-radius: 0 22px 22px 0; transform: translateX(-105%);
   }
+  .sidebar > * { flex-shrink: 0; }
+  .sidebar-footer { margin-top: 4px; padding-bottom: 12px; }
   .sidebar.open { transform: translateX(0); }
   .backdrop-scrim.open { display: block; }
   .menu-btn { display: flex; }
@@ -798,11 +833,12 @@ button, a { touch-action: manipulation; }
   .hdr-meta { flex: 1; min-width: 0; }
 }
 @media (max-width: 600px) {
-  header { padding: calc(9px + env(safe-area-inset-top, 0px)) 10px 9px; gap: 8px; }
-  header .orb { width: 32px; height: 32px; }
+  header { padding: calc(9px + env(safe-area-inset-top, 0px)) 8px 9px; gap: 7px; }
+  header .orb { width: 30px; height: 30px; }
+  header h1 { font-size: 1rem; }
   .badge-pill, .waveform, #memHdrBtn, #fxBtn { display: none; }
-  .icon-btn { width: 36px; height: 36px; font-size: .9rem; }
-  .hdr-tools { gap: 5px; flex: none; }
+  .icon-btn { width: 34px; height: 34px; font-size: .9rem; }
+  .hdr-tools { gap: 4px; flex: none; }
   #messages { padding: 12px 10px 8px; }
   .welcome-hero { padding: 13px 12px; border-radius: 16px; }
   .wh-top { gap: 10px; }
@@ -818,6 +854,9 @@ button, a { touch-action: manipulation; }
   #input { font-size: 16px; padding: 6px 2px; }
   .mic-btn, .send-btn { width: 38px; height: 38px; }
   #chips { padding: 4px 10px 2px; }
+  .modal-overlay { padding: 10px; align-items: flex-end; }
+  .modal { max-height: 90dvh; border-radius: 20px 20px 14px 14px; padding: 0 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .field input, .field select { font-size: 16px; }
   .site-footer { font-size: .64rem; padding: 5px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -858,6 +897,7 @@ button, a { touch-action: manipulation; }
     <div class="sidebar-section">
       <div class="section-label">Power Tools &amp; Graphics</div>
       <div class="tool-list">
+        <button class="tool-btn" data-prompt="codex"><span class="ti">⚡</span>Codex Desktop<span class="tag" id="codexTag">PC</span></button>
         <button class="tool-btn" data-prompt="search quantum computing"><span class="ti">🔎</span>Deep Search<span class="tag">LIVE</span></button>
         <button class="tool-btn" data-prompt="weather in Delhi"><span class="ti">🌤️</span>Live Weather<span class="tag">7-DAY</span></button>
         <button class="tool-btn" data-prompt="plot sin(x), cos(x) * 0.7"><span class="ti">📈</span>Graph Plotter<span class="tag">CANVAS</span></button>
@@ -910,6 +950,7 @@ button, a { touch-action: manipulation; }
         <button class="icon-btn" id="fxBtn" type="button" title="Toggle background graphics" aria-label="Toggle background graphics" aria-pressed="true">✨</button>
         <button class="icon-btn" id="voiceBtn" type="button" title="Voice read-aloud" aria-label="Voice read-aloud" aria-pressed="false">🔇</button>
         <button class="icon-btn" id="memHdrBtn" type="button" title="Memory bank" aria-label="Memory bank">🧠</button>
+        <button class="icon-btn" id="settingsHdrBtn" type="button" title="Settings" aria-label="Settings">⚙</button>
         <button class="icon-btn" id="clearBtn" type="button" title="Clear chat" aria-label="Clear chat">🗑️</button>
       </div>
     </header>
@@ -3499,7 +3540,13 @@ function respond(rawInput) {
     return { text: "Game ended! What should we do next?" };
   }
 
-  // 1. Personality Mode Switch
+  // 1. Settings shortcut command
+  if (/^(settings?|open settings|preferences|api key|api keys|config)$/.test(low)) {
+    openSettingsModal();
+    return { text: "Opened **Settings**! Configure theme FX, voice, default weather city, or optional free API keys.", actions: [["⚙ Open Settings", openSettingsModal, false]] };
+  }
+
+  // 1b. Personality Mode Switch
   if ((m = low.match(/^(?:switch to |use |be )?(balanced|genius|bestie|coach|philosopher|playful|funny|roast)(?: mode)?$/))) {
     const mapped = (m[1] === "funny" || m[1] === "roast") ? "playful" : m[1];
     setMode(mapped);
@@ -3634,14 +3681,47 @@ function respond(rawInput) {
     }
   }
 
-  // 9. Explicit Browser Launches (synchronous -> popups allowed!)
-  if ((m = clean.match(/^open\s+(.+)/i))) {
-    const rawSite = m[1].trim();
-    const key = rawSite.toLowerCase().replace(/\s/g, "");
-    const addr = rawSite.replace(/^https?:\/\//i, "");
+  // 8b. Codex Desktop Bridge (Local Windows EXE App Launcher, PC Info & Workspace Files)
+  if (/^(codex|apps|list apps|installed apps|my apps|open apps|launcher|desktop apps)$/.test(low)) {
+    return execCodexPanel("");
+  }
+  if ((m = clean.match(/^(?:codex|apps|find app)\s+(.+)/i))) {
+    const rest = m[1].trim();
+    const cm = rest.match(/^(?:create|make|new)(?:\s+file)?\s+([a-zA-Z0-9._-]+)(?:\s+([\s\S]+))?$/i);
+    if (cm) return execCodexCreateFile(cm[1], cm[2] || "");
+    if (/^(?:system|pc|specs?|stats?|status|info|battery|ram)$/i.test(rest)) return execSystemInfo();
+    if (/^(?:files?|workspace)$/i.test(rest)) return execListFiles();
+    return execCodexPanel(rest);
+  }
+  if (/^(system info|pc info|pc status|pc specs?|my pc|computer info|battery|ram usage|running apps|open processes)$/.test(low)) {
+    return execSystemInfo();
+  }
+  if (/^(list files|my files|workspace files|codex files)$/.test(low)) {
+    return execListFiles();
+  }
+  if ((m = clean.match(/^(?:open|show)\s+folder\s+(documents|downloads|desktop|pictures|music|videos|home|workspace)$/i))) {
+    return execOpenFolder(m[1].toLowerCase());
+  }
+  if ((m = clean.match(/^(?:create|new|make)\s+file\s+([a-zA-Z0-9._-]+)(?:\s+([\s\S]+))?$/i))) {
+    return execCodexCreateFile(m[1], m[2] || "");
+  }
+
+  // 9. Explicit Launches: Desktop Apps First (inside NovaGPT.exe), Browser Sites Second
+  if ((m = clean.match(/^(?:open|launch|start|run)\s+(.+)/i))) {
+    const rawTarget = m[1].trim();
+    if (/^(?:my |the )?(documents|downloads|desktop|pictures|music|videos)(?:\s+folder)?$/i.test(rawTarget) && isDesktopBridge()) {
+      return execOpenFolder(rawTarget.replace(/^(?:my |the )?/i, "").replace(/\s+folder$/i, "").toLowerCase());
+    }
+    const key = rawTarget.toLowerCase().replace(/\s/g, "");
+    const addr = rawTarget.replace(/^https?:\/\//i, "");
+    if (isDesktopBridge()) {
+      return execLaunchApp(rawTarget, key, addr);
+    }
     if (Object.hasOwn(SITES, key)) return openExternal(SITES[key], key);
     if (/^([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(addr)) return openExternal("https://" + addr, addr);
-    return openExternal(`https://www.google.com/search?q=${encodeURIComponent(rawSite)}`, `Google for "${rawSite}"`);
+    if (/^(open|launch|start)$/i.test(clean.split(/\s+/)[0])) {
+      return openExternal(`https://www.google.com/search?q=${encodeURIComponent(rawTarget)}`, `Google for "${rawTarget}"`);
+    }
   }
   if ((m = clean.match(/^(google|youtube|play|maps)\s+(.+)/i))) {
     const cmd = m[1].toLowerCase();
@@ -3952,6 +4032,220 @@ async function execCurrency(amount, from, to) {
 }
 
 /* =====================================================================
+ * 8b. CODEX DESKTOP BRIDGE (ACTIVE INSIDE NovaGPT.exe, SAFE FALLBACK ON WEB)
+ * ===================================================================== */
+function getBridge() { return window.__NOVAGPT_BRIDGE__ || null; }
+function isDesktopBridge() { const b = getBridge(); return Boolean(b && b.token); }
+
+async function bridgeCall(path, method = "GET", body = null) {
+  const b = getBridge();
+  if (!b || !b.token) throw new Error("Not running inside NovaGPT.exe");
+  const opts = { method, headers: { "X-Nova-Token": b.token } };
+  if (body !== null) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function starterCodeFor(filename) {
+  const ext = (filename.split(".").pop() || "").toLowerCase();
+  if (ext === "py") return `# Created by NovaGPT Codex\nprint("Hello from NovaGPT!")\n`;
+  if (ext === "html") return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${filename}</title></head>\n<body style="font-family:system-ui;padding:24px;background:#0e1020;color:#eef0ff;">\n  <h1>Hello from NovaGPT Codex!</h1>\n</body>\n</html>\n`;
+  if (ext === "js") return `// Created by NovaGPT Codex\nconsole.log("Hello from NovaGPT!");\n`;
+  if (ext === "css") return `/* Created by NovaGPT Codex */\nbody { margin: 0; font-family: system-ui, sans-serif; }\n`;
+  return `Created by NovaGPT Codex\n`;
+}
+
+function buildCodexPanelCard(apps, sys, initialQuery = "") {
+  const searchInp = el("input", { class: "codex-input", type: "text", value: initialQuery, placeholder: "Filter installed apps (e.g. notepad, chrome, calc, epic)…" });
+  const grid = el("div", { class: "app-grid" });
+  const countLbl = el("span", { class: "card-sub" });
+  const statusMsg = el("div", { class: "card-sub", style: { minHeight: "16px", color: "var(--accent-2)" } });
+
+  function renderApps(filter) {
+    const q = (filter || "").trim().toLowerCase();
+    const list = q ? apps.filter(a => a.name.toLowerCase().includes(q) || (a.category || "").toLowerCase().includes(q)) : apps;
+    countLbl.textContent = `${list.length} of ${apps.length} apps`;
+    grid.replaceChildren();
+    if (!list.length) {
+      grid.append(el("div", { class: "card-sub", text: `No app matches "${filter}".` }));
+      return;
+    }
+    for (const app of list.slice(0, 60)) {
+      const ico = app.category === "System" ? "⚙️" : app.category === "Browser" ? "🌐" : app.category === "Dev" ? "💻" : "🚀";
+      grid.append(el("button", {
+        class: "app-tile", type: "button", title: `Launch ${app.name}`,
+        onclick: async () => {
+          statusMsg.textContent = `Launching ${app.name}…`;
+          try {
+            const r = await bridgeCall("/api/launch", "POST", { name: app.name });
+            statusMsg.textContent = `Opened ${r.launched} ✓`;
+          } catch (e) {
+            statusMsg.textContent = `Could not launch: ${e.message}`;
+          }
+        },
+      }, [el("span", { text: ico }), el("span", { class: "app-lbl", text: app.name })]));
+    }
+  }
+
+  searchInp.addEventListener("input", () => renderApps(searchInp.value));
+  renderApps(initialQuery);
+
+  const fName = el("input", { class: "codex-input", type: "text", placeholder: "New file in Workspace (e.g. app.py, page.html)", style: { flex: "1" } });
+  const createBtn = el("button", { class: "action-btn alt", type: "button", text: "Create & Open", onclick: async () => {
+    const nm = fName.value.trim(); if (!nm) return;
+    try {
+      const r = await bridgeCall("/api/codex/create-file", "POST", { name: nm, content: starterCodeFor(nm), open: true });
+      statusMsg.textContent = `Created & opened ${r.path} ✓`;
+      fName.value = "";
+    } catch (e) { statusMsg.textContent = `Error: ${e.message}`; }
+  }});
+
+  return el("div", { class: "card" }, [
+    el("div", { class: "card-head" }, [
+      el("div", { class: "card-title", text: "⚡ Codex Desktop Launcher" }),
+      el("div", { style: { display: "flex", gap: "6px", alignItems: "center" } }, [
+        countLbl,
+        el("button", { class: "tab-btn", type: "button", text: "↻ Refresh", onclick: async () => {
+          try {
+            const refreshed = await bridgeCall("/api/refresh-apps", "POST", {});
+            apps = refreshed.apps || apps;
+            renderApps(searchInp.value);
+            statusMsg.textContent = `Re-scanned ${apps.length} Windows apps ✓`;
+          } catch (e) { statusMsg.textContent = e.message; }
+        }}),
+      ]),
+    ]),
+    sys ? el("div", { class: "card-sub", text: `PC: ${sys.computer} · ${sys.cores} cores · RAM ${sys.ramUsedPct}% used${sys.batteryPercent >= 0 ? ` · Battery ${sys.batteryPercent}%${sys.charging ? " ⚡" : ""}` : ""}` }) : null,
+    searchInp,
+    grid,
+    el("div", { style: { display: "flex", flexWrap: "wrap", gap: "5px" } },
+      ["documents", "downloads", "desktop", "pictures", "workspace"].map(fld =>
+        el("button", { class: "tab-btn", type: "button", text: `📁 ${fld[0].toUpperCase() + fld.slice(1)}`, onclick: async () => {
+          try { await bridgeCall("/api/open-folder", "POST", { folder: fld }); statusMsg.textContent = `Opened ${fld} folder ✓`; }
+          catch (e) { statusMsg.textContent = e.message; }
+        }})
+      )
+    ),
+    el("div", { style: { display: "flex", gap: "6px" } }, [fName, createBtn]),
+    statusMsg,
+  ]);
+}
+
+async function execCodexPanel(filter = "") {
+  if (!isDesktopBridge()) {
+    return {
+      text: `**Codex Desktop Mode** runs inside **\`NovaGPT.exe\`** on Windows!\nIt scans your Start Menu, opens real PC apps (\`open notepad\`, \`open chrome\`, \`open calculator\`, \`open epic games\`), inspects CPU/RAM/battery, and creates starter code files safely in \`Documents\\NovaGPT-Workspace\`.\n\nRight now you're in browser mode, so web launches like \`open youtube\` or \`open github\` still work immediately!`,
+      actions: [["↗ View Repo & EXE Source", () => window.open("https://github.com/yeahitisrudra/novagpt", "_blank", "noopener"), false]],
+      followups: ["open youtube", "python hello", "js fetch"],
+    };
+  }
+  setOrbState("searching", "Scanning installed Windows apps…");
+  const [appsRes, sysRes] = await Promise.allSettled([bridgeCall("/api/apps"), bridgeCall("/api/system")]);
+  const apps = appsRes.status === "fulfilled" ? (appsRes.value.apps || []) : [];
+  const sys = sysRes.status === "fulfilled" ? sysRes.value : null;
+  return {
+    text: `**Codex Desktop Ready!** Click any of your **${apps.length}** installed apps to launch it, open folders, or create code files — or just type \`open <app name>\`:`,
+    card: buildCodexPanelCard(apps, sys, filter),
+    followups: ["system info", "open notepad", "open calculator", "list files"],
+  };
+}
+
+async function execLaunchApp(rawTarget, key, addr) {
+  setOrbState("searching", `Checking PC apps for "${rawTarget}"…`);
+  try {
+    const r = await bridgeCall("/api/launch", "POST", { name: rawTarget });
+    return {
+      text: `Launched **${r.launched}** on your PC!`,
+      actions: [
+        ["⚡ Open Codex Apps", () => handleInput("codex"), true],
+        [`Launch Again`, () => handleInput(`open ${r.launched}`), true],
+      ],
+    };
+  } catch {
+    if (Object.hasOwn(SITES, key)) return openExternal(SITES[key], key);
+    if (/^([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(addr)) return openExternal("https://" + addr, addr);
+    return {
+      text: `I couldn't find an installed PC app named **"${rawTarget}"**.`,
+      actions: [
+        ["⚡ Browse Installed Apps", () => handleInput("codex"), false],
+        ["↗ Search Google Instead", () => window.open(`https://www.google.com/search?q=${encodeURIComponent(rawTarget)}`, "_blank", "noopener"), true],
+      ],
+    };
+  }
+}
+
+async function execSystemInfo() {
+  if (!isDesktopBridge()) {
+    return { text: "Live PC specs (CPU, RAM, disk, battery & running apps) work inside **`NovaGPT.exe`** on Windows!" };
+  }
+  const sys = await bridgeCall("/api/system");
+  const diskUsedPct = sys.driveTotalGB ? Math.round(((sys.driveTotalGB - sys.driveFreeGB) / sys.driveTotalGB) * 100) : 0;
+  const card = el("div", { class: "card" }, [
+    el("div", { class: "card-head" }, [
+      el("div", { class: "card-title", text: `🖥️ ${sys.computer} (${sys.user})` }),
+      el("span", { class: "src-badge", text: "Live Windows Bridge" }),
+    ]),
+    el("div", { class: "card-sub", text: `${sys.os} · ${sys.cores} logical cores` }),
+    el("div", { class: "sys-gauges" }, [
+      el("div", { class: "gauge-box" }, [
+        el("b", { text: `${sys.ramUsedPct}% RAM` }),
+        el("div", { class: "gauge-track" }, [el("div", { class: "gauge-fill", style: { width: `${sys.ramUsedPct}%` } })]),
+        el("small", { text: `${((sys.ramTotalMB - sys.ramFreeMB) / 1024).toFixed(1)} / ${(sys.ramTotalMB / 1024).toFixed(1)} GB used` }),
+      ]),
+      el("div", { class: "gauge-box" }, [
+        el("b", { text: `${diskUsedPct}% Disk` }),
+        el("div", { class: "gauge-track" }, [el("div", { class: "gauge-fill", style: { width: `${diskUsedPct}%` } })]),
+        el("small", { text: `${sys.driveFreeGB} GB free of ${sys.driveTotalGB} GB` }),
+      ]),
+      sys.batteryPercent >= 0 ? el("div", { class: "gauge-box" }, [
+        el("b", { text: `${sys.batteryPercent}% Battery` }),
+        el("div", { class: "gauge-track" }, [el("div", { class: "gauge-fill", style: { width: `${sys.batteryPercent}%` } })]),
+        el("small", { text: sys.charging ? "Plugged in / Charging" : "On battery" }),
+      ]) : null,
+    ]),
+    sys.topProcesses?.length ? el("div", {}, [
+      el("div", { class: "card-sub", style: { marginBottom: "5px" }, text: "Open Desktop Apps" }),
+      el("div", { style: { display: "flex", flexWrap: "wrap", gap: "5px" } },
+        sys.topProcesses.map(p => el("span", { class: "src-badge", text: p }))
+      ),
+    ]) : null,
+  ]);
+  return { text: "Here are your live PC diagnostics:", card, followups: ["codex", "open task manager"] };
+}
+
+async function execOpenFolder(folder) {
+  if (!isDesktopBridge()) return { text: "Opening Windows folders requires **`NovaGPT.exe`**." };
+  const r = await bridgeCall("/api/open-folder", "POST", { folder });
+  return { text: `Opened **${folder}** folder in File Explorer: \`${r.path}\`` };
+}
+
+async function execListFiles() {
+  if (!isDesktopBridge()) return { text: "Browsing local workspace files requires **`NovaGPT.exe`**." };
+  const r = await bridgeCall("/api/files");
+  const lines = (r.files || []).slice(0, 24).map(f => `• ${f.isDir ? "📁" : "📄"} \`${f.name}\``);
+  return {
+    text: lines.length ? `Files inside **\`${r.root}\`**:\n${lines.join("\n")}` : `Your workspace \`${r.root}\` is empty — try \`codex create hello.py\`.`,
+    actions: [["📁 Open Folder", () => execOpenFolder("workspace"), true]],
+  };
+}
+
+async function execCodexCreateFile(name, content) {
+  if (!isDesktopBridge()) {
+    return { text: "Creating files on your PC works inside **`NovaGPT.exe`**. Here's your starter code right here:", card: buildCodeCard(name.split(".").pop() || "txt", content || starterCodeFor(name)) };
+  }
+  const r = await bridgeCall("/api/codex/create-file", "POST", { name, content: content || starterCodeFor(name), open: true });
+  return {
+    text: `Created & opened **\`${r.path}\`** in your default editor!`,
+    actions: [["📁 Open Workspace", () => execOpenFolder("workspace"), true]],
+  };
+}
+
+/* =====================================================================
  * 9. UI RENDERING, VOICE TTS/STT, MODALS & EVENTS
  * ===================================================================== */
 const msgBox = $("messages");
@@ -4058,7 +4352,9 @@ function renderChips(list) {
 }
 
 function defaultChips() {
-  return ["How are you?", "search space news", "plot sin(x)", "draw aurora", "weather in Delhi", "trivia", "breathing exercise", "help"];
+  return isDesktopBridge()
+    ? ["codex", "open notepad", "open calculator", "system info", "search space news", "plot sin(x)", "draw aurora", "trivia"]
+    : ["How are you?", "search space news", "plot sin(x)", "draw aurora", "weather in Delhi", "trivia", "breathing exercise", "help"];
 }
 
 function speak(text, force = false) {
@@ -4073,7 +4369,7 @@ function speak(text, force = false) {
     const u = new SpeechSynthesisUtterance(cleaned);
     u.rate = state.voiceRate || 1.0;
     u.onstart = () => setOrbState("speaking", "Speaking…");
-    u.onend = u.onerror = () => setOrbState("idle", "Local AI brain ready · 0 API keys required");
+    u.onend = u.onerror = () => setOrbState("idle", idleStatusText());
     speechSynthesis.speak(u);
   } catch {}
 }
@@ -4132,6 +4428,12 @@ async function tryOptionalAiChat(userText) {
   }
 }
 
+function idleStatusText() {
+  if (isDesktopBridge()) return `Desktop Codex Ready · ${MODES[state.mode].label} mode · 0 API keys`;
+  const engineLbl = (state.aiKey && state.aiProvider !== "none") ? `${state.aiProvider} + Local Fallback` : "0 API keys · Never Ends";
+  return `Ready · ${MODES[state.mode].label} mode · ${engineLbl}`;
+}
+
 async function handleInput(raw) {
   const text = String(raw || "").trim();
   if (!text) return;
@@ -4153,7 +4455,7 @@ async function handleInput(raw) {
     // If optional free BYOK AI key is set and this is plain local chat, try it first with instant fallback
     const localResult = await resultPromiseOrVal;
     const isPlainChat = !isAsync && !localResult.card && !localResult.actions && !ctx.activeGame &&
-      !/^(help|menu|commands|forget |remember |todo |timer |plot |bar |pie |draw |open |google |youtube |play |maps |weather |search |trivia|riddle|scramble|rps|guess|story|write |brainstorm )/i.test(text);
+      !/^(help|menu|commands|forget |remember |todo |timer |plot |bar |pie |draw |open |launch |start |run |google |youtube |play |maps |weather |search |trivia|riddle|scramble|rps|guess|story|write |brainstorm |codex|apps|list apps|installed apps|my apps|system info|pc |battery|ram|list files|my files|workspace|create file|new file|make file)/i.test(text);
     if (isPlainChat && state.aiKey && state.aiProvider !== "none") {
       setOrbState("searching", `Thinking via ${state.aiProvider} (local fallback ready)…`);
       const byok = await tryOptionalAiChat(text);
@@ -4165,8 +4467,7 @@ async function handleInput(raw) {
     reply = { text: "Oops, something tripped locally — try phrasing that another way!" };
   }
   dots.remove();
-  const engineLbl = (state.aiKey && state.aiProvider !== "none") ? `${state.aiProvider} + Local Fallback` : "0 API keys · Never Ends";
-  setOrbState("idle", `Ready · ${MODES[state.mode].label} mode · ${engineLbl}`);
+  setOrbState("idle", idleStatusText());
   addBotMessage(reply);
   speak(reply.text);
 }
@@ -4213,6 +4514,7 @@ function openSidebar() { $("sidebar").classList.add("open"); $("scrim").classLis
 function closeSidebar() { $("sidebar").classList.remove("open"); $("scrim").classList.remove("open"); }
 
 function openMemoryModal() {
+  closeSidebar();
   $("memNameInput").value = state.name || "";
   renderMemFacts();
   $("memModal").classList.add("open");
@@ -4235,6 +4537,7 @@ function renderMemFacts() {
 }
 
 function openSettingsModal() {
+  closeSidebar();
   $("setFx").checked = state.fx;
   $("setPersist").checked = state.persist;
   $("setVoice").checked = state.voiceOn;
@@ -4359,7 +4662,7 @@ function syncVoiceBtn() {
   $("voiceBtn").classList.toggle("active", state.voiceOn);
 }
 $("openMemBtn").onclick = $("memHdrBtn").onclick = openMemoryModal;
-$("settingsBtn").onclick = openSettingsModal;
+$("settingsBtn").onclick = $("settingsHdrBtn").onclick = openSettingsModal;
 $("exportBtn").onclick = exportChat;
 document.querySelectorAll("[data-close]").forEach(btn => {
   btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
@@ -4433,6 +4736,12 @@ setTheme(state.theme);
 setMode(state.mode);
 syncVoiceBtn();
 $("fxBtn").classList.toggle("active", state.fx);
+if (isDesktopBridge()) {
+  $("codexTag").textContent = "LIVE";
+  setOrbState("idle", `Desktop Codex Ready · ${MODES[state.mode].label} mode · 0 API keys`);
+} else {
+  $("codexTag").textContent = "EXE";
+}
 updateStatsUI();
 restartBg();
 renderChips(defaultChips());
