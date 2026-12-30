@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf build && mkdir -p build/compiled build/gen build/classes build/dex build/apk/assets
-          cp index.html icon.svg manifest.json build/apk/assets/
+          cp index.html icon.svg manifest.json LICENSE build/apk/assets/
 
           "$BT/aapt2" compile --dir android/res -o build/compiled/res.zip
           "$BT/aapt2" link \
@@ -89,12 +89,12 @@ jobs:
           name: NovaGPT-apk
           path: build/NovaGPT.apk
 
-      - name: Attach NovaGPT.apk to GitHub Release v1.0.0
+      - name: Attach NovaGPT.apk to GitHub Release v1.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 build/NovaGPT.apk --clobber
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release upload v1.1.0 build/NovaGPT.apk --clobber
           else
-            gh release create v1.0.0 build/NovaGPT.apk --title "NovaGPT v1.0.0 — Windows EXE & Android APK" --notes "Automated open-source build of NovaGPT." --latest
+            gh release create v1.1.0 build/NovaGPT.apk --title "NovaGPT v1.1.0 — Fixed Mobile App Scrolling & Live Sync" --notes "Fixed Android WebView scrolling, keyboard resize insets, external links/target=_blank handling, and synced the mobile app with the live mobile website (with automatic offline fallback)." --latest
           fi
