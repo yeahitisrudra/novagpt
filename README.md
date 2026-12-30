@@ -19,7 +19,7 @@
 | **Web App (Browser / iPhone)** | [Open NovaGPT Live](https://yeahitisrudra.github.io/novagpt/) | Instant, installable PWA |
 | **Downloads & Overview Page** | [yeahitisrudra.github.io/novagpt/download.html](https://yeahitisrudra.github.io/novagpt/download.html) | Clean page with all downloads & README |
 | **Windows PC (`.exe`)** | [Download `NovaGPT.exe`](https://yeahitisrudra.github.io/novagpt/downloads/NovaGPT.exe) | 481 KB portable app with **NovaDesk** |
-| **Android Mobile (`.apk`)** | [Download `NovaGPT.apk`](https://github.com/yeahitisrudra/novagpt/releases/download/v1.0.0/NovaGPT.apk) | 111 KB signed APK ([Release v1.0.0](https://github.com/yeahitisrudra/novagpt/releases/tag/v1.0.0)) |
+| **Android Mobile (`.apk`)** | [Download `NovaGPT.apk`](https://github.com/yeahitisrudra/novagpt/releases/latest/download/NovaGPT.apk) | Signed APK v1.1.0 — synced with live site + offline fallback ([Releases](https://github.com/yeahitisrudra/novagpt/releases/latest)) |
 
 ---
 
