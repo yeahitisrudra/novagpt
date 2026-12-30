@@ -3,303 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Download NovaGPT for Windows (.exe with NovaDesk), Android (.apk), or launch the free open-source Web App directly in your browser. Made by Rudra Pratap Singh with Gemini Helium.">
-<meta property="og:title" content="NovaGPT — Download Web, Windows EXE & Android APK">
-<meta property="og:description" content="Zero required API keys · Never-Ending Local AI · Live Search · Interactive Graphics · NovaDesk PC Launcher">
-<meta property="og:image" content="https://yeahitisrudra.github.io/novagpt/og-preview.png">
+<meta name="description" content="Download NovaGPT — free, open-source AI companion for Web, Windows (.exe with NovaDesk), and Android (.apk). Made by Rudra Pratap Singh with Gemini Helium.">
+<meta property="og:title" content="NovaGPT — Downloads &amp; Overview">
+<meta property="og:description" content="Simple, free, open-source downloads for Web, Windows (.exe), and Android (.apk). Zero required API keys.">
+<meta property="og:image" content="https://yeahitisrudra.github.io/novagpt/assets/hero-orb.jpg">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="manifest" href="./manifest.json">
-<title>NovaGPT — Showcase &amp; Downloads (Web · Windows EXE · Android APK)</title>
+<title>NovaGPT — Downloads &amp; README</title>
 <style>
   :root {
-    --bg: #060814;
-    --card: rgba(16, 20, 42, 0.78);
-    --card-solid: #10142a;
-    --border: rgba(255, 255, 255, 0.11);
-    --border-hi: rgba(63, 224, 204, 0.42);
+    --bg: #070914;
+    --surface: #0f1324;
+    --surface-2: #151a30;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-hi: rgba(63, 224, 204, 0.45);
     --accent: #745dff;
     --mint: #3fe0cc;
     --pink: #ff6ba8;
-    --gold: #ffcb4d;
     --text: #f3f5ff;
-    --muted: #9da6d4;
-    --dim: #737cab;
+    --muted: #a1a9d1;
+    --dim: #737ca6;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--text);
     background: var(--bg);
-    overflow-x: hidden;
-    line-height: 1.55;
+    color: var(--text);
+    line-height: 1.6;
   }
-  canvas#stars { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-  .aurora {
-    position: fixed; inset: -20%; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 42% 38% at 15% 22%, rgba(116,93,255,0.42), transparent 70%),
-      radial-gradient(ellipse 40% 35% at 85% 20%, rgba(63,224,204,0.34), transparent 70%),
-      radial-gradient(ellipse 48% 42% at 50% 90%, rgba(255,107,168,0.28), transparent 72%);
-    filter: blur(50px);
-    animation: drift 20s ease-in-out infinite alternate;
-  }
-  @keyframes drift {
-    from { transform: translate3d(-2%, -1%, 0) scale(1); }
-    to   { transform: translate3d(2%, 2%, 0) scale(1.06); }
-  }
-  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 18px 20px 44px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 18px 48px; }
 
   nav {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 12px 18px; border-radius: 18px;
-    background: var(--card); border: 1px solid var(--border);
-    backdrop-filter: blur(18px); margin-bottom: 38px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    margin-bottom: 24px; flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
-  .orb {
-    width: 38px; height: 38px; border-radius: 50%; flex: none;
-    background: conic-gradient(var(--accent), var(--mint), var(--pink), var(--accent));
-    box-shadow: 0 0 22px rgba(116,93,255,0.55);
-    position: relative; animation: spin 8s linear infinite;
-  }
-  .orb::before {
-    content: ""; position: absolute; inset: 4px; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.25) 32%, #0e1229 85%);
-    opacity: .75;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .brand b {
-    font-size: 1.15rem; font-weight: 850; letter-spacing: -0.02em;
-    background: linear-gradient(110deg, #fff, var(--mint), var(--pink));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.1rem; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: .86rem; font-weight: 600;
-    padding: 7px 12px; border-radius: 10px; transition: .16s;
+    color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 9px;
   }
-  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
-  .nav-links a.cta {
-    color: #fff; background: linear-gradient(135deg, #6b52ff, #8b4dff);
-    box-shadow: 0 6px 18px rgba(116,93,255,0.42);
-  }
+  .nav-links a:hover { color: #fff; background: var(--surface-2); }
+  .nav-links a.open-btn { background: var(--accent); color: #fff; }
 
-  .hero { text-align: center; padding: 28px 12px 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 99px; font-size: .78rem; font-weight: 680;
-    background: rgba(63,224,204,0.12); color: var(--mint);
-    border: 1px solid rgba(63,224,204,0.34);
+  /* Hero */
+  .hero {
+    border-radius: 20px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    margin-bottom: 28px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); animation: pulse 1.8s infinite; }
-  @keyframes pulse { 50% { opacity: .4; transform: scale(.85); } }
-  h1 {
-    font-size: clamp(2.1rem, 5.4vw, 3.8rem);
-    font-weight: 900; letter-spacing: -0.04em; line-height: 1.06;
-    max-width: 820px;
-    background: linear-gradient(115deg, #ffffff 10%, #a99cff 48%, #3fe0cc 82%, #ff6ba8);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .hero-img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: cover; background: #050710; }
+  .hero-body { padding: 24px 24px 28px; text-align: center; }
+  .tag {
+    display: inline-block; font-size: .75rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 99px;
+    color: var(--mint); background: rgba(63, 224, 204, 0.12);
+    border: 1px solid rgba(63, 224, 204, 0.30);
+    margin-bottom: 12px;
   }
-  .subtitle {
-    font-size: clamp(1rem, 2vw, 1.18rem); color: var(--muted); max-width: 660px;
-  }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); font-weight: 850; letter-spacing: -0.03em; margin-bottom: 10px; }
+  .lead { color: var(--muted); max-width: 640px; margin: 0 auto 22px; font-size: 1rem; }
 
-  .dl-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; width: 100%; margin: 24px 0 10px;
-  }
+  /* Download Buttons */
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .dl-card {
-    position: relative; padding: 24px 22px; border-radius: 22px;
-    background: var(--card); border: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    display: flex; flex-direction: column; gap: 11px; text-align: left;
-    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-    overflow: hidden;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; text-align: left;
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .dl-card:hover { transform: translateY(-5px); border-color: var(--border-hi); box-shadow: 0 22px 48px rgba(0,0,0,0.45); }
-  .dl-card.featured {
-    border-color: rgba(116,93,255,0.5);
-    background: linear-gradient(155deg, rgba(116,93,255,0.18), rgba(16,20,42,0.88));
-  }
-  .dl-ico { font-size: 2rem; line-height: 1; }
-  .dl-card h2 { font-size: 1.24rem; font-weight: 800; }
-  .dl-card p { font-size: .88rem; color: var(--muted); flex: 1; }
-  .dl-meta { font-size: .74rem; color: var(--mint); font-weight: 650; }
+  .dl-card h2 { font-size: 1.05rem; font-weight: 750; }
+  .dl-card p { font-size: .84rem; color: var(--muted); flex: 1; }
+  .dl-card small { font-size: .73rem; color: var(--dim); }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 18px; border-radius: 13px; text-decoration: none;
-    font-weight: 720; font-size: .92rem; transition: filter .15s, transform .15s;
+    display: inline-block; text-align: center; text-decoration: none;
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: .9rem;
+    margin-top: 4px;
   }
-  .btn:hover { filter: brightness(1.12); transform: scale(1.015); }
-  .btn-main { background: linear-gradient(135deg, #6b52ff, #8b4dff); color: #fff; box-shadow: 0 10px 24px rgba(116,93,255,0.42); }
-  .btn-mint { background: linear-gradient(135deg, #10c9a8, #3fe0cc); color: #051618; box-shadow: 0 10px 24px rgba(63,224,204,0.32); }
-  .btn-pink { background: linear-gradient(135deg, #ff5d9e, #ff8a65); color: #fff; box-shadow: 0 10px 24px rgba(255,107,168,0.32); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn-web { background: var(--accent); color: #fff; }
+  .btn-exe { background: var(--mint); color: #051618; }
+  .btn-apk { background: var(--pink); color: #fff; }
 
-  .preview-frame {
-    margin: 34px auto; border-radius: 22px; overflow: hidden;
-    border: 1px solid var(--border); box-shadow: 0 28px 80px rgba(0,0,0,0.65);
-    background: #0a0d1d;
+  /* Clean Image Showcase */
+  .section-h { font-size: 1.35rem; font-weight: 800; margin: 30px 0 14px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .pic-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
   }
-  .preview-bar {
-    display: flex; align-items: center; gap: 7px; padding: 10px 14px;
-    background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--border);
-  }
-  .preview-bar span { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-  .preview-bar span:nth-child(2) { background: #febc2e; }
-  .preview-bar span:nth-child(3) { background: #28c840; }
-  .preview-bar small { margin-left: 10px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; font-size: .74rem; }
-  .preview-frame img { display: block; width: 100%; height: auto; }
+  .pic-card.wide { grid-column: 1 / -1; }
+  .pic-card img { width: 100%; height: auto; display: block; background: #050710; }
+  .pic-cap { padding: 12px 15px; }
+  .pic-cap h3 { font-size: .96rem; font-weight: 720; margin-bottom: 3px; }
+  .pic-cap p { font-size: .84rem; color: var(--muted); }
 
-  .section-title { text-align: center; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 850; margin: 46px 0 20px; }
-  .bento {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+  /* README Section */
+  .readme-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px 24px; margin-top: 26px;
   }
-  .bento-item {
-    padding: 20px; border-radius: 18px;
-    background: var(--card); border: 1px solid var(--border);
-    backdrop-filter: blur(14px);
+  .readme-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
   }
-  .bento-item h3 { font-size: 1rem; font-weight: 760; margin: 8px 0 5px; }
-  .bento-item p { font-size: .86rem; color: var(--muted); }
-
-  .notes {
-    margin-top: 28px; padding: 18px 20px; border-radius: 18px;
-    background: var(--card); border: 1px solid var(--border); font-size: .85rem; color: var(--muted);
+  .readme-head h2 { font-size: 1.15rem; font-weight: 780; }
+  .readme-head a { color: var(--mint); text-decoration: none; font-size: .85rem; font-weight: 650; }
+  .readme-box h3 { font-size: .98rem; margin: 14px 0 6px; color: var(--text); }
+  .readme-box ul { margin-left: 18px; color: var(--muted); font-size: .9rem; }
+  .readme-box li + li { margin-top: 5px; }
+  .readme-box code {
+    font-family: ui-monospace, Consolas, monospace; font-size: .84em;
+    background: var(--surface-2); padding: 1px 6px; border-radius: 6px; color: var(--mint);
   }
-  .notes strong { color: var(--text); }
-  .notes ul { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
 
   footer {
-    margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--border);
-    text-align: center; font-size: .84rem; color: var(--dim); line-height: 1.7;
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+    text-align: center; font-size: .82rem; color: var(--dim);
   }
   footer strong { color: var(--muted); }
   footer a { color: var(--mint); text-decoration: none; font-weight: 600; }
-  footer a:hover { text-decoration: underline; }
-  @media (max-width: 640px) {
-    nav { flex-direction: column; align-items: stretch; }
-    .nav-links { justify-content: center; }
+
+  @media (max-width: 780px) {
+    .dl-grid, .gallery { grid-template-columns: 1fr; }
+    .hero-body { padding: 18px 16px 22px; }
+    .readme-box { padding: 18px 16px; }
   }
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
-
 <div class="wrap">
   <nav>
-    <a class="brand" href="./index.html">
-      <div class="orb" aria-hidden="true"></div>
-      <b>NovaGPT</b>
-    </a>
+    <a class="brand" href="./index.html"><img src="./icon.svg" alt="NovaGPT icon">NovaGPT</a>
     <div class="nav-links">
       <a href="#downloads">Downloads</a>
-      <a href="#features">Features</a>
-      <a href="https://github.com/yeahitisrudra/novagpt" target="_blank" rel="noopener">GitHub Source</a>
-      <a class="cta" href="./index.html">Launch Live App →</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#readme">README</a>
+      <a href="https://github.com/yeahitisrudra/novagpt" target="_blank" rel="noopener">GitHub</a>
+      <a class="open-btn" href="./index.html">Open Web App</a>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="pill"><span class="dot"></span> 100% Free · Open Source (MIT) · Zero Required API Keys</div>
-    <h1>One AI Companion.<br>Web, Windows &amp; Android.</h1>
-    <p class="subtitle">Extreme local conversation, live zero-key multi-source search, interactive math graphs, procedural canvas art, and the <strong>NovaDesk</strong> Windows app launcher — with optional BYOK fallback so it never stops working.</p>
+  <section class="hero" id="downloads">
+    <img class="hero-img" src="./assets/hero-orb.jpg" alt="NovaGPT glass orb artwork">
+    <div class="hero-body">
+      <span class="tag">Free · Open Source (MIT) · Zero Required API Keys</span>
+      <h1>NovaGPT</h1>
+      <p class="lead">Simple, fast AI companion with local conversation, live zero-key search, math graphs, art studio, and the <strong>NovaDesk</strong> Windows app launcher. Download for any device below.</p>
 
-    <div class="dl-grid" id="downloads">
-      <div class="dl-card featured">
-        <div class="dl-ico">🌐</div>
-        <h2>Launch Web App</h2>
-        <p>Instant access on phone, tablet, or desktop. Installable as a PWA with mobile bottom-sheet Settings and swipe sidebar.</p>
-        <div class="dl-meta">v1.0.0 · HTML5 / PWA · Works Everywhere</div>
-        <a class="btn btn-main" href="./index.html">✨ Open NovaGPT Live</a>
-      </div>
-
-      <div class="dl-card">
-        <div class="dl-ico">💻</div>
-        <h2>Windows Executable</h2>
-        <p>Single portable <strong>NovaGPT.exe</strong> (~470 KB) with built-in <strong>NovaDesk</strong> — opens real PC apps, checks RAM/CPU/Disk, and creates code files.</p>
-        <div class="dl-meta">Windows 10/11 · 481 KB · Direct Download</div>
-        <a class="btn btn-mint" href="./downloads/NovaGPT.exe" download="NovaGPT.exe">⬇ Download NovaGPT.exe</a>
-      </div>
-
-      <div class="dl-card">
-        <div class="dl-ico">🤖</div>
-        <h2>Android Mobile App</h2>
-        <p>Native signed Android WebView package (<strong>NovaGPT.apk</strong>) bundled offline-first with dark nebula theme, voice support &amp; live search.</p>
-        <div class="dl-meta">Android 7.0+ · Signed APK · Built via GitHub CI</div>
-        <a class="btn btn-pink" href="https://github.com/yeahitisrudra/novagpt/releases/download/v1.0.0/NovaGPT.apk">⬇ Download NovaGPT.apk</a>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h2>Web App (Browser / iPhone)</h2>
+          <p>Runs instantly in Chrome, Edge, or Safari with no install needed.</p>
+          <small>v1.0.0 · HTML5 / PWA</small>
+          <a class="btn btn-web" href="./index.html">Open NovaGPT Live</a>
+        </div>
+        <div class="dl-card">
+          <h2>Windows PC (.exe)</h2>
+          <p>Portable desktop app with <strong>NovaDesk</strong> to open PC apps &amp; inspect system stats.</p>
+          <small>Windows 10/11 · 481 KB</small>
+          <a class="btn btn-exe" href="./downloads/NovaGPT.exe" download="NovaGPT.exe">Download NovaGPT.exe</a>
+        </div>
+        <div class="dl-card">
+          <h2>Android Mobile (.apk)</h2>
+          <p>Offline-first signed Android app ready to install on your phone.</p>
+          <small>Android 7.0+ · 111 KB</small>
+          <a class="btn btn-apk" href="https://github.com/yeahitisrudra/novagpt/releases/download/v1.0.0/NovaGPT.apk">Download NovaGPT.apk</a>
+        </div>
       </div>
     </div>
-  </header>
-
-  <div class="preview-frame">
-    <div class="preview-bar"><span></span><span></span><span></span><small>https://yeahitisrudra.github.io/novagpt/</small></div>
-    <img src="./og-preview.png" alt="NovaGPT live interface preview showing chat, NovaDesk, personality modes, and graphics tools">
-  </div>
-
-  <h2 class="section-title" id="features">Packed With Superpowers</h2>
-  <section class="bento">
-    <div class="bento-item"><div>⚡</div><h3>NovaDesk App Launcher</h3><p>Inside <strong>NovaGPT.exe</strong>, type <code>novadesk</code>, <code>open notepad</code>, <code>open calculator</code>, or <code>system info</code> to launch apps and inspect your PC securely over a tokenized loopback bridge.</p></div>
-    <div class="bento-item"><div>💬</div><h3>Extreme Local Chat (No API)</h3><p>6 personalities (Balanced, Genius, Bestie, Coach, Philosopher, Playful), long-term Memory Bank, mood awareness, Hinglish support, games, stories &amp; timers.</p></div>
-    <div class="bento-item"><div>🔎</div><h3>Live Multi-Source Search</h3><p>Parallel zero-key search across Wikipedia, DuckDuckGo, Wikidata, Hacker News, Open Library, OpenAlex, GitHub, NASA &amp; Wikimedia — plus 7-day Weather, Dictionary &amp; Currency.</p></div>
-    <div class="bento-item"><div>🎨</div><h3>Graphics &amp; Art Studio</h3><p>Interactive Math Graph Plotter (no <code>eval()</code>), procedural Galaxy/Aurora/Mandala/Sunset/Matrix art with PNG export, Bar/Donut charts, Lightbox &amp; 4-7-8 Breathing Ring.</p></div>
-    <div class="bento-item"><div>🔑</div><h3>Never-Ending BYOK Fallback</h3><p>Optional Gemini, Groq, OpenRouter, Custom &amp; Pixabay keys stored only on your device. Empty, expired, or rate-limited? It seamlessly falls back to local AI.</p></div>
-    <div class="bento-item"><div>🛡️</div><h3>Open Source &amp; Private</h3><p>MIT Licensed source code on GitHub — zero tracking, zero hardcoded API keys, zero paid domains, zero backend servers collecting your messages.</p></div>
   </section>
 
-  <section class="notes">
-    <strong>Quick Install Tips:</strong>
+  <h2 class="section-h" id="screenshots">Preview &amp; Gallery</h2>
+  <section class="gallery">
+    <div class="pic-card wide">
+      <img src="./og-preview.png" alt="NovaGPT live interface screenshot">
+      <div class="pic-cap">
+        <h3>Clean, Fast Interface</h3>
+        <p>Chat, switch 6 personalities, run live multi-source search, plot graphs, generate art, or launch apps from one clean screen.</p>
+      </div>
+    </div>
+    <div class="pic-card">
+      <img src="./assets/features-banner.jpg" alt="NovaGPT AI engine, search, math graphs and art studio illustration">
+      <div class="pic-cap">
+        <h3>Local AI, Live Search &amp; Graphics</h3>
+        <p>No required API keys. Includes Wikipedia, DuckDuckGo, News, Books, Papers, Weather, Math Plotter &amp; Art Studio.</p>
+      </div>
+    </div>
+    <div class="pic-card">
+      <img src="./assets/devices-showcase.jpg" alt="NovaGPT on desktop, web, and mobile devices">
+      <div class="pic-cap">
+        <h3>Web, Windows &amp; Android</h3>
+        <p>One open-source project built for desktop (NovaDesk), mobile APK, and browser PWA — with optional BYOK fallback.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="readme-box" id="readme">
+    <div class="readme-head">
+      <h2>README — Quick Start</h2>
+      <a href="https://github.com/yeahitisrudra/novagpt/blob/main/README.md" target="_blank" rel="noopener">View full README.md on GitHub →</a>
+    </div>
+
+    <h3>How to Run</h3>
     <ul>
-      <li><strong>Windows (<code>NovaGPT.exe</code>):</strong> Since this open-source app isn't commercially code-signed yet, Windows SmartScreen may show <em>"More info → Run anyway"</em> on first launch. You can also build it straight from <code>desktop/build.ps1</code>!</li>
-      <li><strong>Android (<code>NovaGPT.apk</code>):</strong> Tap the downloaded APK and allow <em>Install unknown apps</em> for your browser to install it.</li>
-      <li><strong>iPhone / iPad:</strong> Open <a href="./index.html" style="color:var(--mint);">NovaGPT Web App</a> in Safari → Share → <em>Add to Home Screen</em> for a full-screen app!</li>
+      <li><strong>Web / iPhone:</strong> Click <strong>Open NovaGPT Live</strong>. On iPhone Safari, tap Share → <em>Add to Home Screen</em>.</li>
+      <li><strong>Windows:</strong> Download <code>NovaGPT.exe</code> and double-click it. Type <code>novadesk</code>, <code>open notepad</code>, or <code>system info</code> to launch PC apps. If Windows SmartScreen appears, choose <em>More info → Run anyway</em>.</li>
+      <li><strong>Android:</strong> Download <code>NovaGPT.apk</code>, tap it, and allow <em>Install unknown apps</em> for your browser.</li>
+    </ul>
+
+    <h3>Key Features</h3>
+    <ul>
+      <li><strong>Never-Ending Free Mode:</strong> Works forever with <code>0</code> required API keys. Optional Gemini, Groq, OpenRouter, Custom &amp; Pixabay keys in <strong>Settings</strong> auto-fall back to local AI if empty or rate-limited.</li>
+      <li><strong>Local Conversation:</strong> 6 personalities, Memory Bank, mood detection, Trivia, Riddles, Stories, To-Do list &amp; Timer.</li>
+      <li><strong>Live Zero-Key Search:</strong> Wikipedia, DuckDuckGo, Wikidata, Hacker News, Open Library, OpenAlex, GitHub, Wikimedia, NASA &amp; Open-Meteo 7-day Weather.</li>
+      <li><strong>Privacy First:</strong> Open source under MIT License. No backend server, no tracking, no hardcoded keys.</li>
     </ul>
   </section>
 
   <footer>
-    Made by <strong>Rudra Pratap Singh</strong> · Vibe coding with <strong>Gemini Helium</strong><br>
-    <a href="https://github.com/yeahitisrudra/novagpt" target="_blank" rel="noopener">GitHub Repository</a> ·
+    Made by <strong>Rudra Pratap Singh</strong> · Vibe coding with <strong>Gemini Helium</strong> ·
+    <a href="https://github.com/yeahitisrudra/novagpt" target="_blank" rel="noopener">GitHub Repo</a> ·
     <a href="https://github.com/yeahitisrudra/novagpt/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0</a> ·
-    <a href="./LICENSE" target="_blank" rel="noopener">MIT License</a> ·
-    <a href="./index.html">Open Live App</a>
+    <a href="./LICENSE" target="_blank" rel="noopener">MIT License</a>
   </footer>
 </div>
-
-<script>
-const c = document.getElementById("stars"), x = c.getContext("2d");
-let pts = [];
-function resize() {
-  c.width = innerWidth; c.height = innerHeight;
-  pts = Array.from({ length: Math.min(70, Math.floor(innerWidth * innerHeight / 19000)) }, () => ({
-    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-    r: 1 + Math.random() * 1.8
-  }));
-}
-function tick() {
-  x.clearRect(0, 0, c.width, c.height);
-  for (const p of pts) {
-    p.x += p.vx; p.y += p.vy;
-    if (p.x < 0) p.x = c.width; if (p.x > c.width) p.x = 0;
-    if (p.y < 0) p.y = c.height; if (p.y > c.height) p.y = 0;
-    x.fillStyle = "rgba(155, 175, 255, 0.55)";
-    x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2); x.fill();
-  }
-  for (let i = 0; i < pts.length; i++) {
-    for (let j = i + 1; j < pts.length; j++) {
-      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-      if (d < 130) {
-        x.strokeStyle = `rgba(116, 93, 255, ${(1 - d / 130) * 0.18})`;
-        x.beginPath(); x.moveTo(pts[i].x, pts[i].y); x.lineTo(pts[j].x, pts[j].y); x.stroke();
-      }
-    }
-  }
-  requestAnimationFrame(tick);
-}
-addEventListener("resize", resize);
-resize(); tick();
-</script>
 </body>
 </html>
