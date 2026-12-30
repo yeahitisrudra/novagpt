@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yeahitisrudra.github.io/novagpt/sitemap.xml
