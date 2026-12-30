@@ -1,33 +1,61 @@
 # NovaGPT
 
-> Free, open-source, mobile-friendly AI companion for **Web**, **Windows (`.exe` with NovaDesk)**, and **Android (`.apk`)** — with a never-ending local AI brain, live multi-source search, interactive canvas graphics, and optional BYOK fallback.
+<p align="center">
+  <img src="./assets/hero-orb.jpg" alt="NovaGPT" width="100%" />
+</p>
 
-![Open Source MIT](https://img.shields.io/badge/License-MIT-3fe0cc?style=for-the-badge)
-![Zero Required API Keys](https://img.shields.io/badge/API%20Keys-0%20Required-745dff?style=for-the-badge)
-![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20EXE%20%7C%20Android%20APK-ff6ba8?style=for-the-badge)
+> Free, open-source AI companion for **Web**, **Windows (`.exe` with NovaDesk)**, and **Android (`.apk`)** — works forever with **zero required API keys**.
 
-| Platform | Link |
-|---|---|
-| **Live Web App** | https://yeahitisrudra.github.io/novagpt/ |
-| **Showcase & Download Hub** | https://yeahitisrudra.github.io/novagpt/download.html |
-| **Windows Executable (`NovaGPT.exe`)** | [Direct Download (`./downloads/NovaGPT.exe`)](https://yeahitisrudra.github.io/novagpt/downloads/NovaGPT.exe) · [Release v1.0.0](https://github.com/yeahitisrudra/novagpt/releases/tag/v1.0.0) |
-| **Android Mobile App (`NovaGPT.apk`)** | [Download from Release v1.0.0](https://github.com/yeahitisrudra/novagpt/releases/download/v1.0.0/NovaGPT.apk) (auto-built & signed via GitHub Actions) |
-
-![NovaGPT Preview](./og-preview.png)
+![MIT License](https://img.shields.io/badge/License-MIT-3fe0cc?style=flat-square)
+![API Keys](https://img.shields.io/badge/API%20Keys-0%20Required-745dff?style=flat-square)
+![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20%7C%20Android-ff6ba8?style=flat-square)
 
 ---
 
-## Highlights
+## Quick Downloads
 
-- **Never-Ending Free Architecture (Zero Required API Keys)** — runs permanently straight from your browser, Windows PC, or Android phone with zero backend servers or paid domains.
-- **Optional BYOK with Automatic Fallback** — open **Settings** (`⚙` header button on desktop & mobile!) to add your own free **Gemini**, **Groq**, **OpenRouter Free**, **Custom OpenAI-Compatible**, or **Pixabay** key stored strictly in `localStorage`. Falls back seamlessly to the local AI brain whenever empty, offline, or rate-limited.
-- **Windows Desktop `.exe` + NovaDesk (`desktop/`)** — single portable ~470 KB `NovaGPT.exe` compiled with Windows' built-in C# compiler (`csc.exe`). Launches real PC apps (`novadesk`, `open notepad`, `open calculator`, `open chrome`), inspects CPU/RAM/Disk/Battery (`system info`), opens folders, and creates code files safely in `Documents\NovaGPT-Workspace\`. Secured with a loopback-only `127.0.0.1` server and 192-bit per-launch session token.
-- **Android `.apk` (`android/` + `.github/workflows/build-apk.yml`)** — lightweight native Android WebView app bundled offline-first with dark nebula system bars, voice permission support, and automatic signing via GitHub Actions.
-- **Extreme Local Conversation Skill (No API)** — 6 personalities (**Balanced**, **Genius**, **Bestie**, **Coach**, **Philosopher**, **Playful**), long-term Memory Bank, mood awareness, Hinglish/casual fluency, games (Trivia, Riddles, Scramble, RPS, Number Guess), branching Sci-Fi/Fantasy stories, To-Do list, Timer with chime, and Decision Wheel.
-- **Advanced Live Multi-Source Search (Zero Keys)** — Wikipedia, DuckDuckGo, Wikidata, Hacker News, Open Library, OpenAlex, GitHub, Wikimedia Commons, NASA Image Library, 7-day Weather (Open-Meteo), Dictionary, Currency Converter & side-by-side Compare cards.
-- **Graphics & Art Studio** — animated neural particle constellation & aurora backdrop, state-reactive orb, 4 themes (**Nebula**, **Cyber**, **Sunset**, **Light**), **Interactive Math Graph Plotter** (no `eval()`), **Procedural Art Studio** (`galaxy`, `aurora`, `mandala`, `sunset`, `matrix`, `spiral`, `wave`), **Bar/Donut Charts**, **HD Lightbox Gallery**, and **4-7-8 Breathing Ring**.
+| Platform | Download | Notes |
+|---|---|---|
+| **Web App (Browser / iPhone)** | [Open NovaGPT Live](https://yeahitisrudra.github.io/novagpt/) | Instant, installable PWA |
+| **Downloads & Overview Page** | [yeahitisrudra.github.io/novagpt/download.html](https://yeahitisrudra.github.io/novagpt/download.html) | Clean page with all downloads & README |
+| **Windows PC (`.exe`)** | [Download `NovaGPT.exe`](https://yeahitisrudra.github.io/novagpt/downloads/NovaGPT.exe) | 481 KB portable app with **NovaDesk** |
+| **Android Mobile (`.apk`)** | [Download `NovaGPT.apk`](https://github.com/yeahitisrudra/novagpt/releases/download/v1.0.0/NovaGPT.apk) | 111 KB signed APK ([Release v1.0.0](https://github.com/yeahitisrudra/novagpt/releases/tag/v1.0.0)) |
 
-## Credits
+---
+
+## Preview
+
+<p align="center">
+  <img src="./og-preview.png" alt="NovaGPT Live Interface" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/features-banner.jpg" alt="Local AI, Live Search, Math Graphs & Art Studio" width="49%" />
+  <img src="./assets/devices-showcase.jpg" alt="Web, Windows & Android" width="49%" />
+</p>
+
+---
+
+## How to Install & Run
+
+- **Web / iPhone:** Open [NovaGPT Live](https://yeahitisrudra.github.io/novagpt/). On iPhone Safari, tap **Share → Add to Home Screen**.
+- **Windows (`NovaGPT.exe`):** Download and double-click. Type `novadesk`, `open notepad`, `open calculator`, or `system info` to launch PC apps and view specs. *(If SmartScreen shows a warning, click **More info → Run anyway**, or build it yourself from [`desktop/build.ps1`](./desktop/build.ps1).)*
+- **Android (`NovaGPT.apk`):** Download the APK, tap to install, and allow **Install unknown apps** for your browser.
+
+---
+
+## Features
+
+- **Never-Ending Free Mode:** Runs with `0` required API keys. Open **Settings** (`⚙`) to optionally add your own free **Gemini**, **Groq**, **OpenRouter**, **Custom**, or **Pixabay** key stored locally in your browser — with automatic fallback to local AI if empty, offline, or rate-limited.
+- **Extreme Local Conversation:** 6 personalities (**Balanced**, **Genius**, **Bestie**, **Coach**, **Philosopher**, **Playful**), Memory Bank, mood detection, Trivia, Riddles, Word Scramble, RPS, Number Guess, Stories, To-Do list, Timer & Decision Wheel.
+- **Live Zero-Key Search:** Wikipedia, DuckDuckGo, Wikidata, Hacker News, Open Library, OpenAlex, GitHub, Wikimedia Commons, NASA Images, 7-day Weather (`Open-Meteo`), Dictionary, Currency & Compare cards.
+- **Built-In Graphics & Tools:** Math Graph Plotter (safe parser, no `eval()`), procedural Art Studio (`galaxy`, `aurora`, `mandala`, `sunset`, `matrix`, `spiral`, `wave`), Bar & Pie Charts, Lightbox Gallery & 4-7-8 Breathing Ring.
+- **Windows NovaDesk (`desktop/`):** Portable C# executable compiled with Windows' built-in `csc.exe`, using a loopback-only (`127.0.0.1`) bridge protected by a per-launch 192-bit session token.
+- **Android APK (`android/` + `.github/workflows/build-apk.yml`):** Offline-first WebView shell built and signed automatically via GitHub Actions.
+
+---
+
+## License & Credits
 
 Made by **Rudra Pratap Singh** via vibe coding with **Gemini Helium**.
-Open Source under the [MIT License](./LICENSE).
+Open source under the [MIT License](./LICENSE).
