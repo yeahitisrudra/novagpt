@@ -15,7 +15,7 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-// NovaGPT Desktop Executable (.exe) with Built-In Codex App-Launcher Bridge
+// NovaGPT Desktop Executable (.exe) with Built-In NovaDesk App-Launcher Bridge
 // Made by Rudra Pratap Singh via vibe coding with Gemini Helium (MIT License)
 // Compiles directly with Windows built-in csc.exe (C# 5, .NET Framework 4.x) — zero external dependencies!
 
@@ -440,7 +440,7 @@ namespace NovaGPTDesktop
                     SendJson(stream, 200, new { ok = true, root = _workspaceDir, files = items });
                     return;
                 }
-                if (req.Method == "POST" && path == "/api/codex/create-file")
+                if (req.Method == "POST" && (path == "/api/novadesk/create-file" || path == "/api/codex/create-file"))
                 {
                     Dictionary<string, object> payload = ParseBody(req.Body);
                     string name = GetStr(payload, "name");
@@ -816,7 +816,7 @@ namespace NovaGPTDesktop
 
                 // Build crisp System Tray Hub
                 _tray = new NotifyIcon();
-                _tray.Text = "NovaGPT Desktop (Codex Active)";
+                _tray.Text = "NovaGPT Desktop (NovaDesk Active)";
                 try
                 {
                     _tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -828,7 +828,7 @@ namespace NovaGPTDesktop
 
                 ContextMenuStrip menu = new ContextMenuStrip();
                 menu.Items.Add("Open NovaGPT", null, delegate { LaunchAppWindow(); });
-                menu.Items.Add("Open Codex Workspace", null, delegate {
+                menu.Items.Add("Open NovaDesk Workspace", null, delegate {
                     try { Process.Start(new ProcessStartInfo("explorer.exe", "\"" + _server.WorkspaceDir + "\"") { UseShellExecute = true }); } catch { }
                 });
                 menu.Items.Add("Refresh Installed Apps", null, delegate {
@@ -843,7 +843,7 @@ namespace NovaGPTDesktop
                 _tray.ContextMenuStrip = menu;
                 _tray.DoubleClick += delegate { LaunchAppWindow(); };
                 _tray.Visible = true;
-                _tray.ShowBalloonTip(2400, "NovaGPT Desktop", "Codex app launcher ready (" + _server.GetAppCount() + " apps indexed). Right-click this icon to exit.", ToolTipIcon.Info);
+                _tray.ShowBalloonTip(2400, "NovaGPT Desktop", "NovaDesk app launcher ready (" + _server.GetAppCount() + " apps indexed). Right-click this icon to exit.", ToolTipIcon.Info);
 
                 LaunchAppWindow();
                 Application.Run(_ctx);
