@@ -1,0 +1,17 @@
+{
+  "name": "NovaGPT — Open-Source AI Brain, Search & Graphics",
+  "short_name": "NovaGPT",
+  "description": "Free open-source AI companion with local conversation (zero API keys required), live multi-source search, interactive graphics, and optional BYOK fallback. Made by Rudra Pratap Singh with vibe coding using Gemini Helium.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080a16",
+  "theme_color": "#080a16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
