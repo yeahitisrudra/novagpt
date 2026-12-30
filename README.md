@@ -1,6 +1,6 @@
 # NovaGPT
 
-> Free, open-source, mobile-friendly AI companion with a **never-ending local conversation engine**, **live multi-source search**, **interactive canvas graphics**, **optional BYOK API key fallback**, and a **Windows `.exe` Desktop Codex App Launcher**.
+> Free, open-source, mobile-friendly AI companion with a **never-ending local conversation engine**, **live multi-source search**, **interactive canvas graphics**, **optional BYOK API key fallback**, and a **Windows `.exe` Desktop App Launcher (NovaDesk)**.
 
 - **Live Website (GitHub Pages):** https://yeahitisrudra.github.io/novagpt/
 - **Windows Desktop EXE (Download):** https://github.com/yeahitisrudra/novagpt/releases/latest
@@ -17,7 +17,7 @@
 - **Optional Bring-Your-Own-Key (BYOK) with Automatic Fallback**
   - Open **Settings** (`⚙` button in the header — visible on desktop & mobile!) to optionally add your own free key: **Google Gemini**, **Groq**, **OpenRouter Free**, **Custom OpenAI-Compatible**, or **Pixabay**.
   - Stored strictly in your browser's `localStorage` — never hardcoded. Automatically falls back to the built-in **Local AI Brain** if empty, expired, offline, or rate-limited (`HTTP 429`).
-- **Windows Desktop `.exe` + Codex App Launcher (`desktop/`)**
+- **Windows Desktop `.exe` + NovaDesk App Launcher (`desktop/`)**
   - Single portable ~470 KB `NovaGPT.exe` compiled with Windows' built-in C# compiler (`csc.exe`) — **zero Electron/Node/Python required**.
   - Scans your Start Menu & built-in tools to launch real PC apps (`open notepad`, `open calculator`, `open chrome`, `open brave`, `open explorer`, `open command prompt`, etc.), inspect live PC specs (`system info`: CPU, RAM, Disk, Battery, open apps), open folders (`open folder downloads`), and create starter code files safely inside `Documents\NovaGPT-Workspace\`.
   - Secured with a loopback-only (`127.0.0.1`) server, per-launch random 192-bit session token (`X-Nova-Token`), Host/Origin checks, allowlisted app launching, and strict filename traversal blocking.
